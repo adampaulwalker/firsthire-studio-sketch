@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-Hire Support for Grantham's Founders — Solution Sketch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFAF7; --bg-warm:#FFF5EF;
+  --coral:#E8654A; --coral-deep:#D4502F; --coral-light:#F4A68E; --coral-pale:#FDE8E1;
+  --blue:#2563EB; --blue-pale:#DBEAFE;
+  --navy:#1B2238; --navy-2:#232B47;
+  --cream:#FFF1EB; --sand:#F5E6DC; --warm:#F5DDD3;
+  --text:#292524; --text-secondary:#57534E; --gray:#78716C; --light-gray:#E7E5E4;
+  --on-dark:#FFF7F3; --on-dark-muted:#B8B5C9; --border-dark:rgba(255,255,255,0.12);
+  --rainbow:linear-gradient(90deg,#EE352E,#FF6319,#FCCC0A,#00933C,#0039A6,#B933AD,#E8654A);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',-apple-system,sans-serif;color:var(--text);background:var(--bg);font-size:16px;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+section{padding:92px 0;position:relative}
+.section-label{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--coral);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:'';width:8px;height:8px;border-radius:50%;border:2px solid var(--coral);flex-shrink:0}
+.section-label::after{content:'';flex:0 0 60px;height:2px;background:var(--coral);opacity:0.25}
+.dark .section-label{color:var(--coral-light)}
+.dark .section-label::before{border-color:var(--coral-light)}
+.dark .section-label::after{background:var(--coral-light)}
+h1,h2{font-weight:800;letter-spacing:-1px}
+h2{font-size:38px;line-height:1.15;margin-bottom:18px}
+h2 em{font-style:italic;color:var(--coral)}
+.dark h2 em{color:var(--coral-light)}
+.lead{font-size:18px;color:var(--text-secondary);max-width:780px;margin-bottom:40px}
+.dark{background:var(--navy);color:var(--on-dark)}
+.dark .lead{color:var(--on-dark-muted)}
+.alt{background:var(--bg-warm)}
+.rainbow-bar{height:4px;background:var(--rainbow)}
+.rainbow-bar.thin{height:2px}
+
+.dot-grid{background-image:radial-gradient(circle,var(--coral) 0.8px,transparent 0.8px);background-size:32px 32px;position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;opacity:0.06}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50}
+.topbar .bar{background:rgba(255,250,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--sand)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.topbar .name{color:var(--text);font-weight:800;font-size:16px;letter-spacing:-0.5px;text-decoration:none}
+.topbar .name em{font-style:italic;color:var(--coral)}
+.topbar .meta{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gray)}
+
+.rail{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:2px}
+.rail a{display:flex;align-items:center;gap:10px;padding:10px 14px;font-family:'DM Mono',monospace;font-size:13.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);text-decoration:none;border-left:3px solid var(--sand);transition:color .15s,border-color .15s}
+.rail a:hover{color:var(--text)}
+.rail a.active{color:var(--coral);border-left-color:var(--coral);font-weight:500}
+@media(max-width:1100px){.rail{display:none}}
+@media(min-width:1101px){.wrap{max-width:1060px;padding:0 48px 0 200px}}
+
+.hero{padding:170px 0 110px;background:var(--bg)}
+.hero h1{font-size:52px;line-height:1.08;max-width:900px;margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:19px;max-width:740px}
+.hero .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral-deep);background:var(--coral-pale);border:1px solid var(--warm);padding:8px 16px;border-radius:999px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 10px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.split .side{border:1px solid var(--sand);border-radius:12px;padding:26px 28px;background:#fff}
+.split .side.human{border-top:3px solid var(--blue)}
+.split .side.ai{border-top:3px solid var(--coral)}
+.split .k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.split .ai .k{color:var(--coral)}
+.split .human .k{color:var(--blue)}
+.split li{list-style:none;font-size:15.5px;font-weight:600;padding:7px 0;color:var(--text)}
+.split li::before{content:'\2014\00a0\00a0';color:var(--gray);font-weight:400}
+.fineprint{font-size:13.5px;color:var(--gray);margin-bottom:34px}
+.kicker{font-size:16px;color:var(--text-secondary);max-width:780px;margin-bottom:6px}
+
+.spine{display:flex;align-items:stretch;margin-top:40px;border:1px solid var(--sand);border-radius:12px;overflow:hidden;background:#fff}
+.spine .step{flex:1;padding:22px 24px}
+.spine .step+.step{border-left:1px solid var(--sand)}
+.spine .step .k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.spine .step.flag .k{color:var(--coral-deep)}
+.spine .step.flag{background:var(--coral-pale)}
+.spine .step p{font-size:13.5px;color:var(--text-secondary)}
+@media(max-width:860px){.spine{flex-direction:column}.spine .step+.step{border-left:none;border-top:1px solid var(--sand)}}
+
+.gap-box{border-left:3px solid var(--coral);background:var(--cream);padding:22px 26px;margin:26px 0 8px;border-radius:0 12px 12px 0;font-size:16.5px;color:var(--text-secondary);max-width:840px}
+.gap-box b{color:var(--text)}
+
+.opps{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+@media(max-width:980px){.opps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.opps{grid-template-columns:1fr}}
+.opp{border:1px solid var(--border-dark);border-radius:12px;padding:22px 22px;transition:background .15s,border-color .15s}
+.opp:hover{background:var(--navy-2);border-color:var(--coral-light)}
+.opp .k{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--coral-light);margin-bottom:10px}
+.opp h3{font-size:15.5px;font-weight:700;margin-bottom:6px;color:var(--on-dark)}
+.opp p{font-size:13.5px;color:var(--on-dark-muted)}
+
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:8px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step-card{border:1px solid var(--sand);border-radius:12px;padding:24px;background:#fff}
+.step-card.guard{border-top:3px solid var(--coral)}
+.step-card .k{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.step-card h3{font-size:16.5px;font-weight:700;margin-bottom:8px;letter-spacing:-0.2px}
+.step-card p{font-size:14px;color:var(--text-secondary)}
+
+.qlist{display:flex;flex-direction:column;gap:10px;max-width:900px}
+.qitem{display:flex;gap:16px;align-items:baseline;border:1px solid var(--sand);border-radius:12px;padding:18px 22px;background:#fff;transition:border-color .15s,background .15s}
+.qitem:hover{border-color:var(--coral);background:var(--cream)}
+.qitem .n{font-family:'DM Mono',monospace;color:var(--coral);font-weight:500;font-size:14px;flex:none}
+.qitem p{font-size:15.5px;color:var(--text)}
+.qitem b{color:var(--text)}
+
+.cta{margin-top:48px;border-top:1px solid var(--sand);padding-top:34px;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta .line{font-size:21px;font-weight:800;letter-spacing:-0.5px}
+.cta .line em{font-style:italic;color:var(--coral)}
+.cta .note{font-size:13.5px;color:var(--gray);max-width:380px}
+footer{padding:26px 0;background:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);flex-wrap:wrap;gap:8px}
+.refs{font-size:12.5px;color:var(--gray);max-width:980px;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="rainbow-bar"></div>
+  <div class="bar">
+    <div class="wrap">
+      <a class="name" href="#top">First-Hire Support · <em>Solution Sketch</em></a>
+      <div class="meta">Portfolio talent support · preliminary</div>
+    </div>
+  </div>
+</div>
+
+<nav class="rail" id="rail">
+  <a href="#gap" data-nav>The gap</a>
+  <a href="#solution" data-nav>Solution</a>
+  <a href="#outputs" data-nav>The kit</a>
+  <a href="#how" data-nav>How it works</a>
+  <a href="#questions" data-nav>Questions</a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="dot-grid"></div>
+  <div class="wrap" style="position:relative">
+    <div class="section-label">Solution sketch</div>
+    <h1>A first hire, done right. <em>Without a recruiter in the building.</em></h1>
+    <p class="lead">A just-in-time hiring workbench that lives inside Claude and turns a live hiring need into a complete, ready-to-use hiring kit, calibrated to the roles deep-tech climate companies actually hire. The value of a fractional talent partner, delivered as software, the moment a founder needs to hire.</p>
+    <div class="tags">
+      <span class="tag">Research-grounded</span>
+      <span class="tag">Lives inside Claude</span>
+      <span class="tag">Calibrated to deep-tech roles</span>
+      <span class="tag">Human decides, always</span>
+    </div>
+    <div class="spine">
+      <div class="step"><div class="k">The gap</div><p>What the market does and doesn't do for first-time deep-tech founders</p></div>
+      <div class="step"><div class="k">The solution</div><p>What the product is, and the kit it produces in one session</p></div>
+      <div class="step"><div class="k">The questions</div><p>The handful of answers that turn this sketch into a scoped build</p></div>
+    </div>
+  </div>
+</section>
+<div class="rainbow-bar thin"></div>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="section-label">The landscape</div>
+    <h2>The market doesn't serve the <em>first-time deep-tech founder</em></h2>
+    <p class="lead">Grantham backs technically brilliant, first-time founders, scientists who have never written a job req, run a screen, or made an offer. They won't sit through training and won't read a hiring PDF. The real question isn't how to teach them hiring. It's how a good first hire happens the moment they need one.</p>
+    <div class="split">
+      <div class="side human">
+        <div class="k">What funds offer today</div>
+        <ul>
+          <li>A human recruiting team (a16z, First Round, Greylock)</li>
+          <li>Or a rented job board and talent network</li>
+          <li>Only two firms actually teach scientist-founders to hire: The Engine's "Blueprint," Breakthrough Energy Fellows</li>
+        </ul>
+      </div>
+      <div class="side ai">
+        <div class="k">What AI hiring tools do</div>
+        <ul>
+          <li>Built for people who already know how to hire</li>
+          <li>Optimize recruiter throughput at volume</li>
+          <li>Founder sourcing is largely solved (Wellfound Reach, Juicebox, Pin)</li>
+          <li>None carries the evaluation judgment that decides a good hire</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gap-box"><b>The gap:</b> guidance plus calibrated, ready-to-use hiring materials, as software, for a true first-time deep-tech founder. Guidance ships no artifacts. Templates don't calibrate. Sourcing assumes expertise the founder doesn't have. No one owns the combination, which is exactly what a fractional talent partner provides.</div>
+    <p class="kicker" style="margin-top:30px">And the gap is hard to fill because deep-tech roles aren't generic. Founders hire the <b style="color:var(--text)">scale-up / process engineer too late</b>, a leading cause of hard-tech failure. A battery company's first five hires look nothing like a software company's:</p>
+    <div class="spine">
+      <div class="step"><div class="k">Hire 1</div><p>Electrochemist</p></div>
+      <div class="step"><div class="k">Hire 2</div><p>Characterization scientist</p></div>
+      <div class="step flag"><div class="k">Hire 3 · often too late</div><p>Process / scale-up engineer</p></div>
+      <div class="step"><div class="k">Hire 4</div><p>Systems engineer</p></div>
+      <div class="step"><div class="k">Hire 5</div><p>Ops multiplier</p></div>
+    </div>
+    <p class="fineprint" style="margin-top:18px;margin-bottom:0">A carbon-removal or ocean startup pulls measurement and offtake roles in early. A generic "startup hiring assistant" can't do this, and that calibration is the hardest part for anyone else to copy.</p>
+  </div>
+</section>
+
+<section class="alt" id="solution">
+  <div class="wrap">
+    <div class="section-label">Proposed solution</div>
+    <h2>A just-in-time hiring workbench, <em>inside the tool founders already use</em></h2>
+    <p class="lead">The recruiting judgment is built into the outputs, not delivered as a lesson, and it's calibrated to the specific roles deep-tech climate companies actually hire. A founder names the hire, answers a few short questions, and walks away with the full kit, in under thirty minutes.</p>
+    <div class="spine">
+      <div class="step"><div class="k">Name the hire</div><p>"I need to make my first process-engineering hire"</p></div>
+      <div class="step"><div class="k">Answer a few questions</div><p>A short, plain-language guided flow, no jargon, no training</p></div>
+      <div class="step"><div class="k">Get the kit</div><p>A complete, ready-to-use hiring kit, saved as documents they keep</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="outputs">
+  <div class="wrap">
+    <div class="section-label">What a session produces</div>
+    <h2>One session, a <em>complete hiring kit</em></h2>
+    <p class="lead">Each output maps to a specific mistake first-time founders reliably make, so every one earns its place.</p>
+    <div class="opps">
+      <div class="opp"><div class="k">Define</div><h3>Role definition / job req</h3><p>Calibrated to the actual role, not a generic template.</p></div>
+      <div class="opp"><div class="k">Evaluate</div><h3>Scorecard</h3><p>Mission, 3-5 outcomes, ranked competencies.</p></div>
+      <div class="opp"><div class="k">Screen</div><h3>Screening rubric</h3><p>What to look for and what to pass on, before the calls.</p></div>
+      <div class="opp"><div class="k">Interview</div><h3>Interview plan</h3><p>Question bank plus interviewer assignments.</p></div>
+      <div class="opp"><div class="k">Source</div><h3>Outreach templates</h3><p>Cold and warm referral asks, ready to send.</p></div>
+      <div class="opp"><div class="k">Decide</div><h3>Debrief &amp; decision guide</h3><p>Structured comparison instead of vibes.</p></div>
+      <div class="opp"><div class="k">Offer</div><h3>Comp range + leveling</h3><p>A defensible band for the role and stage.</p></div>
+      <div class="opp"><div class="k">Onboard</div><h3>30/60/90 plan</h3><p>So the hire lands, not just signs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-label">How it works</div>
+    <h2>How it lives in the <em>founder's world</em></h2>
+    <div class="steps">
+      <div class="step-card"><div class="k">Zero friction</div><h3>No new app, no login, no training</h3><p>The founder works inside Claude, the surface they're already in, so there's nothing new to adopt.</p></div>
+      <div class="step-card"><div class="k">The product</div><h3>The expertise is encoded</h3><p>Recruiting playbooks plus a deep-tech role taxonomy, packaged so Claude can run a guided first-hire flow.</p></div>
+      <div class="step-card"><div class="k">Outputs</div><h3>Documents they keep</h3><p>The kit comes out as ready-to-use files, for example saved into their own Google Drive, with no prescribed system to adopt.</p></div>
+      <div class="step-card"><div class="k">Maintainable</div><h3>Shared pieces stay central</h3><p>Comp benchmarks and the role taxonomy live in one place, so improvements reach every company at once.</p></div>
+      <div class="step-card guard"><div class="k">The guardrail</div><h3>The tool assists, the human decides</h3><p>It drafts and structures; it never auto-screens, ranks, or rejects candidates, which keeps quality high and sidesteps the bias and legal exposure automated screening now carries.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="questions">
+  <div class="wrap">
+    <div class="section-label">What's needed to firm this up</div>
+    <h2>Five questions that <em>scope the build</em></h2>
+    <div class="qlist">
+      <div class="qitem"><span class="n">01</span><p><b>Which hiring moments</b> show up most across the portfolio? (first engineer, first ops hire, CEO/operator search?) The most common one is where to prove it first.</p></div>
+      <div class="qitem"><span class="n">02</span><p>Are founders asking <b>"how do I hire"</b> (guidance) or <b>"find me candidates"</b> (sourcing)?</p></div>
+      <div class="qitem"><span class="n">03</span><p>What does Grantham most want to move: <b>time-to-hire, fewer bad hires, or winning competitive deals</b>?</p></div>
+      <div class="qitem"><span class="n">04</span><p>Should high-stakes outputs get an <b>expert review</b>, or scale fully self-serve?</p></div>
+      <div class="qitem"><span class="n">05</span><p>What's <b>too risky for AI to touch</b> without a human: screening, comp, rejections, the CEO search?</p></div>
+    </div>
+    <div class="cta">
+      <div class="line">Next: pick the first hiring moment and <em>prove it on one role</em></div>
+      <div class="note">One high-frequency hire, built end to end, calibrated to deep-tech. Then expand across the portfolio.</div>
+    </div>
+  </div>
+</section>
+
+<div class="rainbow-bar thin"></div>
+<footer>
+  <div class="wrap" style="flex-direction:column;align-items:flex-start;gap:14px">
+    <p class="refs"><b>Comparable models and precedents:</b> The Engine "Blueprint," Breakthrough Energy Fellows, a16z talent platform, First Round founding-recruiter model (fund-led talent support); Wellfound Reach, the Notion "AI Startup Hiring Kit" (founder-facing tooling); TurboTax, Stripe Atlas, Carta Launch (the guided-workflow pattern); Harvey and GitHub Copilot (expert copilots embedded in a profession's workflow).</p>
+    <div style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px">
+      <span>First-Hire Support for Grantham's founders</span>
+      <span>Solution sketch · preliminary</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var target=document.querySelector(a.getAttribute('href'));
+    if(!target)return;
+    e.preventDefault();
+    var y=target.getBoundingClientRect().top+window.scrollY-80;
+    window.scrollTo({top:y,behavior:'smooth'});
+  });
+});
+var sections=['gap','solution','outputs','how','questions'].map(function(id){return document.getElementById(id)});
+var navLinks=document.querySelectorAll('[data-nav]');
+function track(){
+  var line=window.scrollY+window.innerHeight*0.25;
+  var current=-1;
+  sections.forEach(function(s,i){ if(s && s.offsetTop<=line) current=i; });
+  navLinks.forEach(function(l,i){ l.classList.toggle('active',i===current); });
+}
+window.addEventListener('scroll',track,{passive:true});
+track();
+</script>
+</body>
+</html>
